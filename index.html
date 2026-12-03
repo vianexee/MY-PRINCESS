@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Untuk Anindya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* layout: satu kolom, amplop pembuka lalu surat, polaroid, hati, bintang, pertanyaan */
+:root{color-scheme:dark;--night:#2a0e24;--plum:#451636;--rose:#e8456b;--blush:#ffc2cc;--paper:#fff6ee;--ink:#4a1a30;--gold:#f6c66a;
+--d:'Gloock',Georgia,serif;--h:'Caveat',cursive;--b:'Nunito Sans',system-ui,sans-serif}
+body{background:var(--night);color:var(--paper);font:16px/1.7 var(--b);overflow-x:hidden}
+main,#gate{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--d);font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(2.4rem,11vw,4.2rem)}h2{font-size:clamp(1.7rem,7vw,2.4rem)}
+section{max-width:640px;margin:0 auto;padding-block:56px;text-align:center}
+button{font:700 1rem var(--b);cursor:pointer;border:0;border-radius:99px;padding:13px 26px;background:var(--rose);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#gate{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.env{position:relative;width:min(300px,100%);aspect-ratio:3/2;background:var(--blush);border-radius:10px;padding:0;animation:float 3.5s ease-in-out infinite;box-shadow:0 20px 50px #0007}
+.env::before{content:"";position:absolute;inset:0;background:#ffdbe1;clip-path:polygon(0 0,100% 0,50% 60%);border-radius:10px}
+.env span{position:absolute;left:50%;top:58%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:30px;color:#fff}
+[hidden]{display:none!important}
+@keyframes float{50%{transform:translateY(-10px)}}
+.letter{background:var(--paper);color:var(--ink);border-radius:6px;padding:28px 22px;text-align:left;font:500 1.45rem/1.55 var(--h);white-space:pre-line;min-height:15em;box-shadow:0 18px 40px #0006}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.card{background:none;padding:0;border-radius:0;aspect-ratio:3/4;perspective:900px;color:var(--ink);rotate:-3deg}
+.card:nth-child(even){rotate:3deg}
+.in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.card[aria-pressed=true] .in{transform:rotateY(180deg)}
+.f,.k{position:absolute;inset:0;background:var(--paper);padding:9px;backface-visibility:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px #0006}
+.k{transform:rotateY(180deg);justify-content:center;font:700 1.35rem/1.35 var(--h)}
+.pic{flex:1;min-height:0;display:grid;place-items:center;background:linear-gradient(150deg,var(--blush),var(--rose));color:#fff;font:700 1.3rem var(--h);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cap{font:700 1.15rem var(--h);padding-top:6px}
+.hearts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+.hearts button{width:64px;height:64px;padding:0;font-size:30px;background:var(--plum);color:var(--blush)}
+.hearts button.on{background:var(--rose);color:#fff}
+#reason{font:700 1.6rem/1.4 var(--h);color:var(--gold);min-height:3em}
+#sky{position:relative;height:300px;border-radius:20px;background:linear-gradient(#170a2b,var(--plum));overflow:hidden;touch-action:manipulation;margin-top:18px;width:100%;padding:0}
+#sky i{position:absolute;font-style:normal;color:var(--gold);translate:-50% -50%;animation:pop .6s}
+@keyframes pop{from{scale:0}60%{scale:1.7}}
+#wish{font:700 1.45rem var(--h);min-height:3em;color:var(--blush)}
+#ask{min-height:340px}
+.choice{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+#no{background:var(--plum);transition:transform .2s}
+.fly{position:fixed;bottom:-30px;pointer-events:none;color:var(--rose);animation:up linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+#music{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 16px;z-index:6;background:var(--plum)}
+/* efek tambahan */
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--gold);z-index:11}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:12px 0 12px 0;background:var(--blush);opacity:.55;pointer-events:none;animation:fall linear infinite;z-index:4}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.spark{position:fixed;pointer-events:none;color:var(--blush);translate:-50% -50%;animation:spark .8s forwards;z-index:8}
+@keyframes spark{to{transform:translateY(-45px) scale(1.8);opacity:0}}
+h2{text-shadow:0 0 22px #e8456b99}
+.card{transition:scale .25s}.card:hover{scale:1.05}
+.in-view{animation:rise .8s ease-out}
+@keyframes rise{from{transform:translateY(36px);opacity:.2}}
+#scratch{position:relative;max-width:340px;height:170px;margin:20px auto 0;border-radius:16px;overflow:hidden;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:16px;font:700 1.5rem/1.35 var(--h)}
+#scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hold{width:150px;height:150px;border-radius:50%;margin:20px auto;font-size:64px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:conic-gradient(var(--rose) var(--p,0%),var(--plum) 0)}
+#hold.beat{animation:beat .6s infinite}
+@keyframes beat{50%{scale:1.1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>*{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="gate">
+  <h1>Untuk my princess</h1>
+  <p>Ada surat kecil untukmu, dari bubieee.</p>
+  <button class="env" id="open" aria-label="Buka surat"><span>♥</span></button>
+  <p>Ketuk amplopnya</p>
+</div>
+
+<main id="story" hidden>
+  <section>
+    <h2>Anindya Ekya Permatasari</h2>
+    <div class="letter" id="letter" aria-live="off"></div>
+  </section>
+  <section>
+    <h2>Album kita</h2><p>Ketuk fotonya, ada pesan di baliknya.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section>
+    <h2>Kenapa aku sayang kamu</h2><p>Buka hatinya satu per satu.</p>
+    <div class="hearts" id="hearts"></div>
+    <p id="reason" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Langit buat kamu</h2><p>Sentuh langitnya lima kali untuk menyalakan bintang.</p>
+    <button id="sky" aria-label="Nyalakan bintang"></button>
+    <p id="wish" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Pesan rahasia</h2><p>Gosok kartunya pakai jari.</p>
+    <div id="scratch"><span>Kamu hadiah terbaik yang pernah aku punya, my princess ♥</span><canvas width="340" height="170" aria-hidden="true"></canvas></div>
+    <button id="reveal" style="margin-top:14px;background:var(--plum)">Buka langsung</button>
+  </section>
+  <section>
+    <h2>Seberapa sayang bubieee?</h2><p>Tekan dan tahan hatinya.</p>
+    <button id="hold" aria-label="Tahan untuk mengisi">♥</button>
+    <p id="meter" aria-live="polite" style="font:700 1.7rem var(--h);color:var(--gold)">0%</p>
+  </section>
+  <section id="ask">
+    <h2 id="q">My princess, mau terus sama bubieee?</h2>
+    <p id="a" aria-live="polite">Jawab yang jujur ya.</p>
+    <div class="choice" id="choice"><button id="yes">Mau banget</button><button id="no">Tidak</button></div>
+  </section>
+</main>
+<button id="music" hidden aria-pressed="false">♪ Putar musik</button>
+
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const photos=[
+['img/foto1.jpg','My princess','Dari semua pemandangan hari itu, yang paling cantik tetap kamu.'],
+['img/foto2.jpg','Duo gemesin','Melet aja tetap lucu, gimana aku nggak sayang?'],
+['img/foto3.jpg','Gandengan','Tangan ini maunya digenggam terus.'],
+['img/foto4.jpg','Jalan berdua','Ke mana aja seru, asal sama my princess.'],
+['img/foto5.jpg','Dunia kita','Di cermin itu ada seluruh duniaku, dan bubieee di sebelahnya.'],
+['img/foto6.jpg','Princess in action','Gaya kamu selalu bikin aku senyum sendiri.']];
+const letter=`My princess,
+
+Aku nggak selalu pandai merangkai kata. Tapi ada satu hal yang aku tahu pasti: aku sayang banget sama kamu.
+
+Terima kasih sudah hadir. Adanya kamu bikin hari yang biasa terasa lebih hangat.
+
+Semoga aku bisa terus jadi alasan kamu tersenyum.
+
+Dengan seluruh hatiku,
+Bubieee-mu, Alvian ♥`;
+const reasons=['Karena kamu adalah kamu, dan itu sudah lebih dari cukup.','Karena dekat kamu rasanya seperti pulang.','Karena senyummu bikin capekku hilang.','Karena kamu bikin aku ingin jadi lebih baik.','Karena namamu selalu bikin aku senyum sendiri.','Karena aku nggak mau cerita ini tanpa kamu.'];
+const wishes=['Satu: semoga kamu selalu sehat.','Dua: semoga harimu selalu ringan.','Tiga: semoga semua impianmu tercapai.','Empat: semoga kita selalu saling jaga.','Lima: semoga kita bersama, lama sekali.'];
+
+function burst(n){if(calm)return;for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fly';e.textContent='♥';e.style.cssText=`left:${Math.random()*95}%;font-size:${14+Math.random()*28}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),7500)}}
+
+photos.forEach(([src,cap,msg],i)=>{const b=document.createElement('button');b.className='card';b.setAttribute('aria-pressed','false');
+ b.innerHTML=`<span class="in"><span class="f"><span class="pic">${src?`<img src="${src}" alt="${cap}">`:'Foto '+(i+1)}</span><span class="cap">${cap}</span></span><span class="k">${msg}</span></span>`;
+ b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('grid').append(b)});
+
+reasons.forEach((r,i)=>{const b=document.createElement('button');b.textContent='♥';b.setAttribute('aria-label','Alasan '+(i+1));b.onclick=()=>{b.classList.add('on');$('reason').textContent=r};$('hearts').append(b)});
+
+let stars=0;$('sky').onclick=e=>{if(stars>=5)return;const r=$('sky').getBoundingClientRect(),s=document.createElement('i');
+ s.textContent='★';s.style.fontSize='30px';
+ s.style.left=(e.detail?e.clientX-r.left:40+stars*(r.width-80)/4)+'px';s.style.top=(e.detail?e.clientY-r.top:150)+'px';
+ $('sky').append(s);$('wish').textContent=wishes[stars++];if(stars===5){$('wish').textContent+=' Dan semua bintang ini untukmu.';burst(20)}};
+
+$('open').onclick=()=>{$('gate').hidden=true;$('story').hidden=false;$('music').hidden=false;scrollTo(0,0);burst(35);play();
+ if(calm){$('letter').textContent=letter;return}let i=0;const t=setInterval(()=>{$('letter').textContent=letter.slice(0,++i);if(i>=letter.length)clearInterval(t)},38)};
+
+const pleas=['Eits, nggak kena!','Yakin nih?','Coba pikir lagi dong…','Tombolnya malu, pencet yang satunya aja','Aku tunggu "Mau" dari kamu ♥'];let n=0;
+function dodge(e){e.preventDefault();const x=(Math.random()-.5)*Math.min(220,innerWidth*.45),y=40+Math.random()*80;$('no').style.transform=`translate(${x}px,${y}px)`;$('a').textContent=pleas[n++%pleas.length]}
+$('no').addEventListener('pointerenter',dodge);$('no').addEventListener('pointerdown',dodge);$('no').addEventListener('click',dodge);
+$('yes').onclick=()=>{$('q').textContent='Yeay! Aku sayang kamu, my princess';$('a').textContent='Sekarang kabari bubieee, dia pasti lagi deg-degan.';$('choice').hidden=true;burst(70)};
+
+// Melodi kotak musik, dibuat sendiri
+let ac,timer,step=0;const notes=[523,659,784,988,880,784,659,0,587,698,880,1047,988,784,659,0];
+function tone(f){if(!f)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)}
+function play(){try{ac=ac||new AudioContext();ac.resume();timer=setInterval(()=>tone(notes[step++%notes.length]),420);label(true)}catch(e){}}
+function label(on){$('music').textContent=on?'♪ Matikan musik':'♪ Putar musik';$('music').setAttribute('aria-pressed',on)}
+$('music').onclick=()=>{if(timer){clearInterval(timer);timer=0;label(false)}else play()};
+
+// efek tambahan
+addEventListener('scroll',()=>{$('bar').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+if(!calm){for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*95}%;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;document.body.append(p)}
+ addEventListener('pointerdown',e=>{const h=document.createElement('span');h.className='spark';h.textContent='♥';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.append(h);setTimeout(()=>h.remove(),800)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('#story section').forEach(x=>io.observe(x))}
+
+const cv=document.querySelector('#scratch canvas'),c=cv.getContext('2d');
+c.fillStyle='#e8456b';c.fillRect(0,0,340,170);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.textAlign='center';c.fillText('♥ Gosok di sini ♥',170,92);
+let strokes=0;function open_(){cv.hidden=true;$('reveal').hidden=true;burst(25)}
+function rub(e){if(!e.buttons&&e.pointerType==='mouse')return;const r=cv.getBoundingClientRect();c.globalCompositeOperation='destination-out';c.beginPath();c.arc((e.clientX-r.left)*340/r.width,(e.clientY-r.top)*170/r.height,24,0,7);c.fill();if(++strokes===60)open_()}
+cv.onpointerdown=rub;cv.onpointermove=rub;$('reveal').onclick=open_;
+
+let pct=0,h;const hb=$('hold');
+function start(e){e.preventDefault();if(h||pct>=100)return;hb.classList.add('beat');h=setInterval(()=>{pct+=2;hb.style.setProperty('--p',pct+'%');$('meter').textContent=pct+'%';if(pct>=100){stop();$('meter').textContent='Tak terhingga! ∞ Sayangnya nggak muat diukur.';burst(60);navigator.vibrate&&navigator.vibrate([80,60,160])}},60)}
+function stop(){clearInterval(h);h=0;hb.classList.remove('beat')}
+hb.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel','blur','keyup'].forEach(n=>hb.addEventListener(n,stop));
+hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')start(e)});hb.oncontextmenu=e=>e.preventDefault();
+</script>
+
+</body>
+</html>
